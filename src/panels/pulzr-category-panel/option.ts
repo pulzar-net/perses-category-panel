@@ -73,6 +73,9 @@ export function chartOption(categories: Category[], spec: PulzrCategoryPanelOpti
         ...(spec.yAxis?.label ? { ...NAME, name: spec.yAxis.label, nameGap: 34 } : {}),
       };
   return {
+    // Perses's chart replaces its option whole on every new answer: animated,
+    // each refresh grew every column from nothing again.
+    animation: false,
     grid: {
       top: 8,
       // Room for the value labels after the longest bar.

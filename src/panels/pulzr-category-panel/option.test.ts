@@ -14,6 +14,10 @@ type Series = {
 const seriesOf = (option: ReturnType<typeof chartOption>): Series => (option.series as Series[])[0]!;
 
 describe('chartOption', () => {
+  it('does not animate, so a refresh swaps the data rather than growing every column again', () => {
+    expect(chartOption(categories, {}, '#10b981').animation).toBe(false);
+  });
+
   it('draws columns by default, one per category, in its color', () => {
     const option = chartOption(categories, {}, '#10b981');
     expect((option.xAxis as { data: string[] }).data).toEqual(['Mon', 'Tue']);
